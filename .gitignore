@@ -1,0 +1,45 @@
+# Vagrant
+.vagrant/
+*.log
+
+# Docker
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Application
+vendor/
+composer.lock
+
+# Logs
+logs/
+*.log
+
+# Backups
+*.sql
+backup/
+backups/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Node modules (if you add Node.js later)
+node_modules/
+
+# Environment files
+.env
+.env.*
+!.env.example
+

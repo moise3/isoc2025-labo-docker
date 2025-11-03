@@ -1,0 +1,58 @@
+version: '3.8'
+
+services:
+  mariadb:
+    image: mariadb:10.11
+    container_name: labo-mariadb
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: labo_db
+      MYSQL_USER: labo_user
+      MYSQL_PASSWORD: labo_password
+    volumes:
+      - mariadb_data:/var/lib/mysql
+      - ./sql:/docker-entrypoint-initdb.d
+    ports:
+      - "3306:3306"
+    networks:
+      - labo-network
+
+  php:
+    build:
+      context: ./php
+      dockerfile: Dockerfile
+    container_name: labo-php
+    restart: unless-stopped
+    volumes:
+      - ./webapp:/var/www/html
+      - ./php/php.ini:/usr/local/etc/php/php.ini
+    networks:
+      - labo-network
+    depends_on:
+      - mariadb
+
+  nginx:
+    image: nginx:alpine
+    container_name: labo-nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./webapp:/var/www/html
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf
+      - ./nginx/conf.d:/etc/nginx/conf.d
+    networks:
+      - labo-network
+    depends_on:
+      - php
+
+volumes:
+  mariadb_data:
+    driver: local
+
+networks:
+  labo-network:
+    driver: bridge
+
